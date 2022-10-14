@@ -1,5 +1,3 @@
-# Glossary
-
 ## Microgrid
 
 ### Component
