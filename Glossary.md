@@ -18,9 +18,11 @@ A measurable characteristic of a component.
 
 For example: the capacity of a battery.
 
-### Measurement
+### Measurement  / Sample value
 
 An individual value measured from a component instance metric. It is always `float` but it is expressed in some particular unit.
+
+In the context of a Sample (see below) this is usually referred to as a *sample value*.
 
 For example: A measurement of the capacity of battery with component ID 5 can be 400. The unit is typically Watt-hour (Wh).
 
@@ -30,13 +32,13 @@ A point in time. It is always a `datetime`.
 
 ### Sample
 
-A measurement taken at a particular point in time: a tuple (timestamp, measurement).
+A measurement taken at a particular point in time: a tuple `(timestamp, measurement)`, or simply `(timestamp, value)`.
 
 For example: Getting the measurement of 400 from the capacity of a battery at 2022-01-01 22:00:00.000 UTC would be a sample (2022-01-01 22:00:00.000 UTC, 400).
 
 ### Timeseries
 
-A sequence of *Samples*. Normally time series should be sorted by timestamp and timestamps should be separated at regular intervals, but there can be also irregular (event-based) time series.
+A sequence of *Samples*. Normally time series should be sorted by timestamp and timestamps should be separated at regular intervals, but there can be also irregular (event-based) time series (in this case there could even possibly be multiple values with the same timestamp).
 
 For example: Getting the measurement from the capacity of a battery at 2022-01-01 22:00:00.000 UTC every 1 second for 5 seconds would be a timeseries like:
 
