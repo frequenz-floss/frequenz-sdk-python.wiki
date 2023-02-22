@@ -36,6 +36,11 @@ A measurement taken at a particular point in time: a tuple `(timestamp, measurem
 
 For example: Getting the measurement of 400 from the capacity of a battery at 2022-01-01 22:00:00.000 UTC would be a sample (2022-01-01 22:00:00.000 UTC, 400).
 
+### SoC
+
+State of Charge of a battery usually expressed in percentage. 
+Unless otherwise specified, we use `float` with a value range of `[0 .. 1]`.
+
 ### Timeseries
 
 A sequence of *Samples*. Normally time series should be sorted by timestamp and timestamps should be separated at regular intervals, but there can be also irregular (event-based) time series (in this case there could even possibly be multiple values with the same timestamp).
