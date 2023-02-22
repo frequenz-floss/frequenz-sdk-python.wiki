@@ -18,6 +18,11 @@ A measurable characteristic of a component.
 
 For example: the capacity of a battery.
 
+#### SoC
+
+State of Charge of a battery usually expressed in percentage. 
+Unless otherwise specified, we use `float` with a value range of `[0 .. 1]`.
+
 ### Measurement  / Sample value
 
 An individual value measured from a component instance metric. It is always `float` but it is expressed in some particular unit.
@@ -35,11 +40,6 @@ A point in time. It is always a `datetime`.
 A measurement taken at a particular point in time: a tuple `(timestamp, measurement)`, or simply `(timestamp, value)`.
 
 For example: Getting the measurement of 400 from the capacity of a battery at 2022-01-01 22:00:00.000 UTC would be a sample (2022-01-01 22:00:00.000 UTC, 400).
-
-### SoC
-
-State of Charge of a battery usually expressed in percentage. 
-Unless otherwise specified, we use `float` with a value range of `[0 .. 1]`.
 
 ### Timeseries
 
