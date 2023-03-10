@@ -56,7 +56,7 @@ If a message is just an int or any other built-in type, a `NewType` should be de
 
 Actors class name should have the form `<noun><verb-participle>Actor`. For example: `TimeseriesAggregatingActor`, `PeakShavingActor`, `EvChargingActor`, `EnergyForecastingActor`.
 
-If the meaning is clear without a `<noun>`, it could be skipped (for exampmle: `DispatchingActor`), but we should try as hard as possible to use a noun too to make it very explicit (what is the `DispatchingActor` dispatching?).
+If the meaning is clear without a `<noun>`, it could be skipped (for example: `DispatchingActor`), but we should try as hard as possible to use a noun too to make it very explicit (what is the `DispatchingActor` dispatching?).
 
 One related note, in general when `CamelCasing`, acronyms should only get the first letter upper-cased, like `Ev` instead of `EV`, otherwise is impossible to distinguish if `EV` is `CamelCase` or `ALL_CAPS`.
 
