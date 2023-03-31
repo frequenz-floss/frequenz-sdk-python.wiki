@@ -1,6 +1,7 @@
 Briefly put, **dispatching** is making an energy source available for executing a given set of instructions at a given time.
 
-Following is a rough diagram of the dispatch architecture.
+The flowchart depicts the architecture of the Frequenz cloud-based API ecosystem that is a vital component for building a decentralized and distributed energy management system (virtual power plant) with the Frequenz SDK. The system uses a DispatchService daemon and a gRPC API to enable communication between different components. The cloud application receives dispatch requests from a UI user and creates a DispatchActor that communicates with the cloud-based SDK to handle the request. The SDK then sends the dispatch request to the DispatchService daemon, which distributes the request to the edge application. The edge application comprises two Use Case Actors that receive the dispatch request via a DispatchBroadcastingActor, which then broadcasts the request to both of them. Overall, this cloud-based system plays a crucial role in facilitating efficient and effective energy management in a decentralized and distributed manner.
+
 
 ```mermaid
 flowchart TB
