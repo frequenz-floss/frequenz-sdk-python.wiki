@@ -1,8 +1,10 @@
 Dispatching includes the management of charging stations and other kind of flexible electricity consumer as well as the production of electricity, therefore the dispatch process involves not only managing the generation of electricity but also managing the consumption of electricity across multiple microgrids. Briefly put, **dispatching** is a process of sending a set of instructions to an energy producer or consumer of a specific microgrid for a given point in time.
 
-The flowchart depicts the architecture of the Frequenz cloud-based API ecosystem that is a vital component for building a decentralized and distributed energy management system with the Frequenz SDK. The system uses a DispatchService daemon and a gRPC API to enable communication between different components. A cloud application sends dispatch requests to DispatchService gRPC API. A DispatchActor running on a Edge microgrid controller receives that request from the DispatchService gRPC API and forwards that to the actors. 
+The flowchart depicts the architecture of the Frequenz cloud-based API ecosystem that is a vital component for building a decentralized and distributed energy management system with the Frequenz SDK. The system uses a DispatchService daemon and a gRPC API to enable communication between different components. 
 
-The SDK then sends the dispatch request to the DispatchService daemon, which distributes the request to the edge application. The edge application comprises two Use Case Actors that receive the dispatch request via a DispatchBroadcastingActor, which then broadcasts the request to both of them. Overall, this cloud-based system plays a crucial role in facilitating efficient and effective energy management in a decentralized and distributed manner.
+In the flowchart a SDK-based cloud application sends a dispatch requests to DispatchService gRPC API using the SDK DispatchAPIClient. The DispatchService gRPC API distributes the request to the edge application.
+
+The SDK DispatchBroadcastingActor running on a Edge microgrid controller receives that request from the DispatchService gRPC API and forwards that to the applications two Use Case Actors that receive the dispatch request via the DispatchBroadcastingActor.
 
 
 ```mermaid
