@@ -4,7 +4,7 @@ The flowchart depicts the architecture of the Frequenz cloud-based API ecosystem
 
 In the flowchart a SDK-based cloud application sends a dispatch requests to DispatchService gRPC API using the SDK DispatchAPIClient. The DispatchService gRPC API distributes the request to the edge application.
 
-The SDK DispatchBroadcastingActor running on a Edge microgrid controller receives that request from the DispatchService gRPC API and forwards that to the applications two Use Case Actors that receive the dispatch request via the DispatchBroadcastingActor.
+The SDK DispatchBroadcastingActor running on a microgrid controller receives that request from the DispatchService gRPC API and forwards that to the applications two Use Case Actors that receive the dispatch request via the DispatchBroadcastingActor.
 
 
 ```mermaid
