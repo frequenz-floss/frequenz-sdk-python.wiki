@@ -40,7 +40,7 @@ For example: Getting the measurement of 400 from the capacity of a battery at 20
 
 A sequence of *Samples*. Normally time series should be sorted by timestamp and timestamps should be separated at regular intervals, but there can be also irregular (event-based) time series (in this case there could even possibly be multiple values with the same timestamp).
 
-For example: Getting the measurement from the capacity of a battery at 2022-01-01 22:00:00.000 UTC every 1 second for 5 seconds would be a timeseries like:
+For example: Getting the measurement from the capacity of a battery at 2022-01-01 22:00:00.000 UTC every second for 5 seconds would be a timeseries like:
 
 ```
 (2022-01-01 22:00:00.000 UTC, 400)
