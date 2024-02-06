@@ -18,6 +18,11 @@
 
 ## Stack Diagram
 
+![Stack](https://github.com/frequenz-floss/frequenz-sdk-python/assets/1031485/3e9d38f1-264a-4c64-9fe6-5c9d5f62e679)
+
+<!--
+The above SVG file was generated via https://ivanceras.github.io/svgbob-editor/ using this diagram:
+
 ```svgbob
                                                         Application
                                                          "(Python)"
@@ -34,6 +39,7 @@
 |    Bindings    | <┄┄┄┄┄┄┄┄┄┄┄┄┄> |        Bindings        |        Bindings        | <┄┄┄┄┄┄┄┄┄┄┄┄┄> |    Bindings    |
 '----------------'     network     '------------------------'------------------------'     network     '----------------'
 ```
+-->
 
 ## Repository structure
 
