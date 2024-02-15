@@ -10,7 +10,7 @@
 
 * **Client**: A library that can be used to connect and interact with a **service**. These are programming language-specific and use the **bindings** for this language underneath. It provides a more convenient an idiomatic interface than the (automatically-generated) **bindings**. For Python it also convert gRPC streams to use [frequenz-channels-python].
 
-* **Actor**: An actor in the context of APIs usually refers to an actor that uses the **client** to implement the client-side business logic of the API. It usually have some background tasks talking to the **service** and keeping some state. It is also a library.
+* **Actor**: An actor in the context of APIs usually refers to an actor that uses the **client** to implement the client-side business logic of the API. It usually has some background tasks talking to the **service** and keeping some state. It is also a library.
 
 * **High-level interface**: Another library layer that provides a more convenient and idiomatic way to interact with the **actor** by using simple function calls to send information to it, or channels to receive information from it. It is usually in charge of starting the actor and managing its life-cycle too.
 
