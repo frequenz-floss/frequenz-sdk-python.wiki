@@ -71,59 +71,7 @@ Currently we have the following repository structure to represent the above stac
 
   So far we only have one **High-level interface** implementation, for the [frequenz-api-microgrid]. And the Microgrid API doesn't have a client or actor repository yet, all of them live in the SDK.
 
-### Future direction
-
-We want to have a more consistent approach for mapping the stack layers to repositories. This is the bare minimum of splitting and homogenization we want to achieve:
-
-* [frequenz-client-base-python]: Python library to write async gRPC clients using [channels](https://github.com/frequenz-floss/frequenz-channels-python/).
-
-* `frequenz-api-xxx`: The **API** (protobuf definitions).
-
-  Internal dependencies: [frequenz-api-common].
-
-* `frequenz-service-xxx`: The **Service** implementation.
-
-  Internal dependencies: `frequenz-api-xxx`.
-
-* `frequenz-client-xxx-python`: The Python **Client** implementation and the Python **Bindings**. It is still in discussion if we want to have one repository for the **Bindings** separated from the **Client**.
-
-  Internal dependencies: `frequenz-api-xxx`, [frequenz-client-base-python].
-
-* `frequenz-actor-xxx`: The **Actor** implementation.
-
-  Internal dependencies: `frequenz-api-xxx` or `frequenz-client-xxx` if there is one, [frequenz-channels-python], [frequenz-sdk-python].
-
-* [frequenz-sdk-python]: The **High-level interface** implementation.
-
-#### Still in discussion
-
-We probably will want to eventually separate the **Bindings** and **Client** into independent repositories, as the versions and release cycles could differ.
-
-We might also want to put the **High-level interface** into its own repository, so we can make the dependency on different APIs in the SDK optional, otherwise if one wants to write an Application that only uses the Electricity Trading API (for example), it is not necessary to pull all the dependencies for all other APIs. This would mean splitting the SDK in smaller reusable packages, as we did with [frequenz-channels-python], like `frequenz-actor-python`, `frequenz-quantity-python`, etc.
-
-See https://github.com/frequenz-floss/frequenz-sdk-python/discussions/854 for more details.
-
-* `frequenz-bindings-xxx-python`: The Python **Bindings** (only automatically generated files).
-
-  Internal dependencies: `frequenz-api-xxx`.
-
-* `frequenz-client-xxx-python`: The Python **Client** implementation (only manually written code).
-
-  Internal dependencies: `frequenz-bindings-xxx-python`, [frequenz-client-base-python].
-
-* `frequenz-actor-xxx`: The **Actor** implementation.
-
-  Internal dependencies: `frequenz-client-xxx`, [frequenz-channels-python] (`frequenz-actor-python`, `frequenz-quantity-python`, etc.).
-
-* `frequenz-xxx-python`: The **High-level interface** implementation.
-
-  Internal dependencies: `frequenz-actor-xxx`, [frequenz-channels-python] (`frequenz-actor-python`, `frequenz-quantity-python`, etc.).
-
-* [frequenz-sdk-python]: Glue code to bring different APIs and common infrastructure (like configuration and logging management) together.
-
-  Internal dependencies: `frequenz-xxx-python`, `frequenz-yyy-python`, ...,  [frequenz-channels-python], `frequenz-actor-python`, `frequenz-quantity-python`, etc.
-
-## API (protobuf) dependencies
+### API (protobuf) dependencies
 
 All APIs protobuf definitions depend on the [`frequenz-api-common`](https://github.com/frequenz-floss/frequenz-api-common/) repository, which host some common definitions shared by many APIs.
 
@@ -158,3 +106,111 @@ flowchart BT
 [frequenz-sdk-python]: https://github.com/frequenz-floss/frequenz-sdk-python/
 [frequenz-channels-python]: https://github.com/frequenz-floss/frequenz-channels-python/
 [frequenz-api-microgrid]: https://github.com/frequenz-floss/frequenz-api-microgrid/
+
+### Future direction
+
+We want to have a more consistent approach for mapping the stack layers to repositories. This is the bare minimum of splitting and homogenization we want to achieve:
+
+* [frequenz-client-base-python]: Python library to write async gRPC clients using [channels](https://github.com/frequenz-floss/frequenz-channels-python/).
+
+* `frequenz-api-xxx`: The **API** (protobuf definitions).
+
+  Internal dependencies: [frequenz-api-common].
+
+* `frequenz-service-xxx`: The **Service** implementation.
+
+  Internal dependencies: `frequenz-api-xxx`.
+
+* `frequenz-client-xxx-python`: The Python **Client** implementation and the Python **Bindings**. It is still in discussion if we want to have one repository for the **Bindings** separated from the **Client**.
+
+  Internal dependencies: `frequenz-api-xxx`, [frequenz-client-base-python].
+
+* `frequenz-actor-xxx`: The **Actor** implementation.
+
+  Internal dependencies: `frequenz-api-xxx` or `frequenz-client-xxx` if there is one, [frequenz-channels-python], [frequenz-sdk-python].
+
+* [frequenz-sdk-python]: The **High-level interface** implementation.
+
+#### Still in discussion
+
+##### Further splitting
+
+We probably will want to eventually separate the **Bindings** and **Client** into independent repositories, as the versions and release cycles could differ.
+
+We might also want to put the **High-level interface** into its own repository, so we can make the dependency on different APIs in the SDK optional, otherwise if one wants to write an Application that only uses the Electricity Trading API (for example), it is not necessary to pull all the dependencies for all other APIs. This would mean splitting the SDK in smaller reusable packages, as we did with [frequenz-channels-python], like `frequenz-actor-python`, `frequenz-quantity-python`, etc.
+
+See https://github.com/frequenz-floss/frequenz-sdk-python/discussions/854 for more details.
+
+* `frequenz-bindings-xxx-python`: The Python **Bindings** (only automatically generated files).
+
+  Internal dependencies: `frequenz-api-xxx`.
+
+* `frequenz-client-xxx-python`: The Python **Client** implementation (only manually written code).
+
+  Internal dependencies: `frequenz-bindings-xxx-python`, [frequenz-client-base-python].
+
+* `frequenz-actor-xxx`: The **Actor** implementation.
+
+  Internal dependencies: `frequenz-client-xxx`, [frequenz-channels-python] (`frequenz-actor-python`, `frequenz-quantity-python`, etc.).
+
+* `frequenz-xxx-python`: The **High-level interface** implementation.
+
+  Internal dependencies: `frequenz-actor-xxx`, [frequenz-channels-python] (`frequenz-actor-python`, `frequenz-quantity-python`, etc.).
+
+* [frequenz-sdk-python]: Glue code to bring different APIs and common infrastructure (like configuration and logging management) together.
+
+  Internal dependencies: `frequenz-xxx-python`, `frequenz-yyy-python`, ...,  [frequenz-channels-python], `frequenz-actor-python`, `frequenz-quantity-python`, etc.
+
+##### Completely *rewrite* of the structure
+
+When we initially started with the current structure, we were very *SDK-centric*. We saw the SDK mostly as a mono-repo, containing all the clients for all APIs, actors and high-level structure. This is what we have now with the microgrid API. So in terms also of Python modules structure, we have most stuff in `frequenz.sdk.xxx`.
+
+It is starting to get more evident that there would be an advantage of being more *API-centric* (or *subsystem-centric*), and make the SDK just the glue where everything comes together.
+
+Having too many repositories has also proven to be too confusing. Splitting is necessary to keep repos manageable and to be able to control release cycles and introducing breaking changes independently, but they should be kept to a minimum.
+
+There is also the fact that using `api` for the protobuf definitions has been confusing, as the API term is very broad, and it could convey also the server/service or client. So having a repo called `frequenz-api-xxx` causes a lot of confusion too. It is also not obvious that that contains the protobuf/grpc definitions. The reason for having `api` in there was that we didn't want to expose which underlying protocol the API is using, as we could offer also other interfaces, like REST or GraphQL in the future. Still it seems useful to have the information of exactly which kind of specification the repo is using, and if we need to have another specification it should probably be done in a different repo.
+
+The `api-common` repository also caused a lot of confusion, as it spawned a `client-common` which is even more confusing, as there really no client there and there is also `client-base`, which adds even more confusing.
+
+To address all of those issues, another much more radical proposal would to have APIs at the top-level namespace inside `frequenz` instead, and having a completely separate namespace for common and utility stuff:
+
+* `frequenz-grpcclient-python` (common utilities for implementing gRPC clients in Python, module: `frequenz.grpcclient`)
+* `frequenz-api-common-proto-spec` (only common `.proto` files, Protobuf package: `frequenz.api.common`)
+* `frequenz-api-common-bindings-python` (only stuff generated from `frequenz-api-common-proto-spec` for Python, module: `frequenz.api.common.bindings`)
+* `frequenz-api-common-python` (hand-written wrappers for `frequenz-api-common-bindings-python`, module: `frequenz.api.common`)
+
+And for each API/subsystem (here `xxx` is an API, like `dispatch`, `microgrid`, `reporting`, etc.):
+
+* `frequenz-api-xxx-grpc-spec` (only `.proto` files, Protobuf package: `frequenz.api.xxx`)
+* `frequenz-api-xxx-service` (server implementation for the API, uses `frequenz-api-xxx-grpc-spec`)
+* `frequenz-api-xxx-bindings-python` (only stuff generated from `frequenz-xxx-api-grpc-spec` for Python, module: `frequenz.xxx.api.bindings)
+* `frequenz-api-xxx-client-python` (Python client implementation, includes manually-written wrappers for `frequenz-api-xxx-bindings-python` and uses `frequenz-grpcclient-python`, module: `frequenz.api.xxx.client`)
+* `frequenz-xxx-python` (high-level interface, including the actor, uses `frequenz-api-xxx-client-python`, module: `frequenz.xxx`)
+
+In general it might look like splitting the `-bindings` repos is a bit too much fine-grained and it should be put directly in the `-client` repo, but these repositories, by just containing generated code and always following strictly the `-proto-spec`/`-grpc-pec` repos, can be eventually fully automated (each time there is a release of the spec, regenerate the bindings and do a release of this repo automatically), so in the long run it would make the `-client` less complex (as they won't have to deal with the `protoc` generated code) and easier to maintain.
+
+Considering we [remove the dependency to `googleapis/api-common-protos`](https://github.com/frequenz-floss/frequenz-api-common/issues/152), then repo dependencies would look like:
+
+```mermaid
+flowchart BT
+    grpcclient[frequenz-grpcclient-python]
+    api-common-spec[frequenz-api-common-proto-spec]
+    api-common-bind[frequenz-api-common-bindings-python]
+    api-common-wrap[frequenz-api-common-python]
+    api-xxx-spec[frequenz-api-xxx-grpc-spec]
+    api-xxx-service[frequenz-api-xxx-service]
+    api-xxx-bind[frequenz-api-xxx-bindings-python]
+    api-xxx-client[frequenz-api-xxx-client-python]
+    xxx[frequenz-xxx-python]
+
+    xxx --> api-xxx-client
+    api-xxx-client -.->|sometimes| api-common-wrap
+    api-xxx-client --> api-xxx-bind
+    api-xxx-client --> grpcclient
+    api-xxx-bind --> api-xxx-spec
+    api-xxx-service --> api-xxx-spec
+    api-xxx-spec -.->|sometimes| api-common-spec
+    api-common-wrap --> api-common-bind
+    api-common-bind --> api-common-spec
+```
