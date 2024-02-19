@@ -190,7 +190,7 @@ And for each API/subsystem (here `xxx` is an API, like `dispatch`, `microgrid`, 
 
 In general it might look like splitting the `-bindings` repos is a bit too much fine-grained and it should be put directly in the `-client` repo, but these repositories, by just containing generated code and always following strictly the `-proto-spec`/`-grpc-pec` repos, can be eventually fully automated (each time there is a release of the spec, regenerate the bindings and do a release of this repo automatically), so in the long run it would make the `-client` less complex (as they won't have to deal with the `protoc` generated code) and easier to maintain.
 
-Considering we [remove the dependency to `googleapis/api-common-protos`](https://github.com/frequenz-floss/frequenz-api-common/issues/152), then repo dependencies would look like:
+Then repo dependencies would look like:
 
 ```mermaid
 flowchart BT
