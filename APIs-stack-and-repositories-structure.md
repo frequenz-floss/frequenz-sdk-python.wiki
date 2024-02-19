@@ -1,6 +1,4 @@
-# APIs repository structure
-
-## Glossary
+# Glossary
 
 * **API**: An "Application programming interface". In this context is the definition on how to interact with a certain **service**. Implementation-wise is a set of `proto` files defining a gRPC interface. This is programming language agnostic.
 
@@ -16,7 +14,7 @@
 
 * **Application**: A process (daemon, server) that usually mix several API's high-level interfaces (although it can use only one too) to implement business logic or "use cases", like peak shaving or FCR.
 
-## Stack Diagram
+# Stack Diagram
 
 ![Stack](https://github.com/frequenz-floss/frequenz-sdk-python/assets/1031485/3e9d38f1-264a-4c64-9fe6-5c9d5f62e679)
 
@@ -41,9 +39,9 @@ The above SVG file was generated via https://ivanceras.github.io/svgbob-editor/ 
 ```
 -->
 
-## Repository structure
+# Repository structure
 
-### Current state of affairs
+## Current state of affairs
 
 Currently we have the following repository structure to represent the above stack:
 
@@ -71,7 +69,7 @@ Currently we have the following repository structure to represent the above stac
 
   So far we only have one **High-level interface** implementation, for the [frequenz-api-microgrid]. And the Microgrid API doesn't have a client or actor repository yet, all of them live in the SDK.
 
-### API (protobuf) dependencies
+## API (protobuf) dependencies
 
 All APIs protobuf definitions depend on the [`frequenz-api-common`](https://github.com/frequenz-floss/frequenz-api-common/) repository, which host some common definitions shared by many APIs.
 
@@ -107,7 +105,7 @@ flowchart BT
 [frequenz-channels-python]: https://github.com/frequenz-floss/frequenz-channels-python/
 [frequenz-api-microgrid]: https://github.com/frequenz-floss/frequenz-api-microgrid/
 
-### Future direction
+## Future direction
 
 We want to have a more consistent approach for mapping the stack layers to repositories. This is the bare minimum of splitting and homogenization we want to achieve:
 
@@ -131,9 +129,9 @@ We want to have a more consistent approach for mapping the stack layers to repos
 
 * [frequenz-sdk-python]: The **High-level interface** implementation.
 
-#### Still in discussion
+### Still in discussion
 
-##### Further splitting
+#### Further splitting
 
 We probably will want to eventually separate the **Bindings** and **Client** into independent repositories, as the versions and release cycles could differ.
 
@@ -161,7 +159,7 @@ See https://github.com/frequenz-floss/frequenz-sdk-python/discussions/854 for mo
 
   Internal dependencies: `frequenz-xxx-python`, `frequenz-yyy-python`, ...,  [frequenz-channels-python], `frequenz-actor-python`, `frequenz-quantity-python`, etc.
 
-##### Completely *rewrite* of the structure
+#### Completely *rewrite* of the structure
 
 When we initially started with the current structure, we were very *SDK-centric*. We saw the SDK mostly as a mono-repo, containing all the clients for all APIs, actors and high-level structure. This is what we have now with the microgrid API. So in terms also of Python modules structure, we have most stuff in `frequenz.sdk.xxx`.
 
