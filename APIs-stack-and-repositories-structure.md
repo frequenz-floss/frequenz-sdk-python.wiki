@@ -139,13 +139,13 @@ We might also want to put the **High-level interface** into its own repository, 
 
 See https://github.com/frequenz-floss/frequenz-sdk-python/discussions/854 for more details.
 
-* `frequenz-bindings-xxx-python`: The Python **Bindings** (only automatically generated files).
+* `frequenz-api-bindings-xxx-python`: The Python **Bindings** (only automatically generated files, in the Python package ).
 
   Internal dependencies: `frequenz-api-xxx`.
 
 * `frequenz-client-xxx-python`: The Python **Client** implementation (only manually written code).
 
-  Internal dependencies: `frequenz-bindings-xxx-python`, [frequenz-client-base-python].
+  Internal dependencies: `frequenz-api-bindings-xxx-python`, [frequenz-client-base-python].
 
 * `frequenz-actor-xxx`: The **Actor** implementation.
 
@@ -174,17 +174,17 @@ The `api-common` repository also caused a lot of confusion, as it spawned a `cli
 To address all of those issues, another much more radical proposal would to have APIs at the top-level namespace inside `frequenz` instead, and having a completely separate namespace for common and utility stuff:
 
 * `frequenz-grpcclient-python` (common utilities for implementing gRPC clients in Python, module: `frequenz.grpcclient`)
-* `frequenz-api-common-proto-spec` (only common `.proto` files, Protobuf package: `frequenz.api.common`)
-* `frequenz-api-common-bindings-python` (only stuff generated from `frequenz-api-common-proto-spec` for Python, module: `frequenz.api.common.bindings`)
-* `frequenz-api-common-python` (hand-written wrappers for `frequenz-api-common-bindings-python`, module: `frequenz.api.common`)
+* `frequenz-common-proto-spec` (only common `.proto` files, Protobuf package: `frequenz.api.common`)
+* `frequenz-common-proto-bindings-python` (only stuff generated from `frequenz-common-proto-spec` for Python, module: `frequenz.api.common`)
+* `frequenz-common-proto-python` (hand-written wrappers for `frequenz-common-bindings-python`, module: `frequenz.common.proto`)
 
 And for each API/subsystem (here `xxx` is an API, like `dispatch`, `microgrid`, `reporting`, etc.):
 
-* `frequenz-api-xxx-grpc-spec` (only `.proto` files, Protobuf package: `frequenz.api.xxx`)
-* `frequenz-api-xxx-service` (server implementation for the API, uses `frequenz-api-xxx-grpc-spec`)
-* `frequenz-api-xxx-bindings-python` (only stuff generated from `frequenz-xxx-api-grpc-spec` for Python, module: `frequenz.xxx.api.bindings)
-* `frequenz-api-xxx-client-python` (Python client implementation, includes manually-written wrappers for `frequenz-api-xxx-bindings-python` and uses `frequenz-grpcclient-python`, module: `frequenz.api.xxx.client`)
-* `frequenz-xxx-python` (high-level interface, including the actor, uses `frequenz-api-xxx-client-python`, module: `frequenz.xxx`)
+* `frequenz-xxx-grpc-spec` (only `.proto` files, Protobuf package: `frequenz.api.xxx`)
+* `frequenz-xxx-service` (server implementation for the API, uses `frequenz-xxx-grpc-spec`)
+* `frequenz-xxx-bindings-python` (only stuff generated from `frequenz-xxx-grpc-spec` for Python, module: `frequenz.api.xxx`)
+* `frequenz-xxx-client-python` (Python client implementation, includes manually-written wrappers for `frequenz-xxx-bindings-python` and uses `frequenz-grpcclient-python`, module: `frequenz.xxx.client`)
+* `frequenz-xxx-python` (high-level interface, including the actor, uses `frequenz-xxx-client-python`, module: `frequenz.xxx`)
 
 In general it might look like splitting the `-bindings` repos is a bit too much fine-grained and it should be put directly in the `-client` repo, but these repositories, by just containing generated code and always following strictly the `-proto-spec`/`-grpc-pec` repos, can be eventually fully automated (each time there is a release of the spec, regenerate the bindings and do a release of this repo automatically), so in the long run it would make the `-client` less complex (as they won't have to deal with the `protoc` generated code) and easier to maintain.
 
@@ -193,22 +193,22 @@ Then repo dependencies would look like:
 ```mermaid
 flowchart BT
     grpcclient[frequenz-grpcclient-python]
-    api-common-spec[frequenz-api-common-proto-spec]
-    api-common-bind[frequenz-api-common-bindings-python]
-    api-common-wrap[frequenz-api-common-python]
-    api-xxx-spec[frequenz-api-xxx-grpc-spec]
-    api-xxx-service[frequenz-api-xxx-service]
-    api-xxx-bind[frequenz-api-xxx-bindings-python]
-    api-xxx-client[frequenz-api-xxx-client-python]
+    common-spec[frequenz-common-proto-spec]
+    common-bind[frequenz-common-bindings-python]
+    common-wrap[frequenz-common-python]
+    xxx-spec[frequenz-xxx-grpc-spec]
+    xxx-service[frequenz-xxx-service]
+    xxx-bind[frequenz-xxx-bindings-python]
+    xxx-client[frequenz-xxx-client-python]
     xxx[frequenz-xxx-python]
 
-    xxx --> api-xxx-client
-    api-xxx-client -.->|sometimes| api-common-wrap
-    api-xxx-client --> api-xxx-bind
-    api-xxx-client --> grpcclient
-    api-xxx-bind --> api-xxx-spec
-    api-xxx-service --> api-xxx-spec
-    api-xxx-spec -.->|sometimes| api-common-spec
-    api-common-wrap --> api-common-bind
-    api-common-bind --> api-common-spec
+    xxx --> xxx-client
+    xxx-client -.->|sometimes| common-wrap
+    xxx-client --> xxx-bind
+    xxx-client --> grpcclient
+    xxx-bind --> xxx-spec
+    xxx-service --> xxx-spec
+    xxx-spec -.->|sometimes| common-spec
+    common-wrap --> common-bind
+    common-bind --> common-spec
 ```
